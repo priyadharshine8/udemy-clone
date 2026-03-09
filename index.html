@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udemy Clone Pro | Learning Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Custom scrollbar for menu */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+
+    <header class="flex items-center justify-between px-4 py-3 md:px-8 border-b border-gray-200 gap-4 sticky top-0 bg-white z-50">
+        <div class="text-3xl font-bold text-purple-700 cursor-pointer">Udemy</div>
+        
+        <div class="hidden md:flex flex-1 items-center bg-gray-100 border border-black rounded-full px-4 py-2 mx-4 group focus-within:bg-white">
+            <i class="fas fa-search text-gray-500"></i>
+            <input type="text" id="mainSearch" placeholder="Search for anything" class="bg-transparent border-none outline-none w-full ml-3 text-sm">
+        </div>
+
+        <nav class="flex items-center gap-4 text-sm font-medium">
+            <span class="hidden lg:block cursor-pointer hover:text-purple-700">Udemy Business</span>
+            <div class="relative cursor-pointer p-2">
+                <i class="fas fa-shopping-cart text-xl"></i>
+                <span id="cartCount" class="absolute -top-1 -right-1 bg-purple-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+            </div>
+            <button class="hidden sm:block border border-black px-4 py-2 font-bold hover:bg-gray-100">Log in</button>
+            <button class="bg-gray-900 text-white px-4 py-2 font-bold hover:bg-gray-800">Sign up</button>
+        </nav>
+    </header>
+
+    <nav id="categoryMenu" class="flex justify-start md:justify-center items-center gap-8 px-4 py-3 border-b border-gray-200 text-sm overflow-x-auto no-scrollbar whitespace-nowrap">
+        <span class="cursor-pointer font-bold text-purple-700 border-b-2 border-purple-700" data-cat="all">All Courses</span>
+        <span class="cursor-pointer hover:text-purple-700" data-cat="Development">Development</span>
+        <span class="cursor-pointer hover:text-purple-700" data-cat="Business">Business</span>
+        <span class="cursor-pointer hover:text-purple-700" data-cat="Design">Design</span>
+        <span class="cursor-pointer hover:text-purple-700" data-cat="Marketing">Marketing</span>
+        <span class="cursor-pointer hover:text-purple-700" data-cat="IT">IT & Software</span>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <section class="relative bg-gray-100 h-64 md:h-96 flex items-center mb-12 overflow-hidden">
+            <img src="https://i.pinimg.com/736x/13/0d/a8/130da8db787edc42df2a96a840ab649a.jpg" class="absolute inset-0 w-full h-full object-cover opacity-80" alt="Hero">
+            <div class="relative z-10 bg-white p-6 ml-8 shadow-xl max-w-sm hidden sm:block">
+                <h1 class="text-3xl font-serif font-bold mb-2">Learning that gets you</h1>
+                <p class="text-gray-700">Skills for your present (and your future). Get started with us today.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="displayTitle" class="text-2xl font-bold mb-2">All Courses</h2>
+            <p class="text-gray-600 mb-6">Broaden your horizons with the world's most popular courses.</p>
+            
+            <div id="courseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                </div>
+        </section>
+
+        <section class="mt-20 py-12 border-t border-gray-200 text-center">
+            <h3 class="text-xl font-bold mb-4">Recommended Topics</h3>
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <span class="px-4 py-2 border border-gray-800 rounded-full font-bold cursor-pointer hover:bg-gray-100">Python</span>
+                <span class="px-4 py-2 border border-gray-800 rounded-full font-bold cursor-pointer hover:bg-gray-100">Web Development</span>
+                <span class="px-4 py-2 border border-gray-800 rounded-full font-bold cursor-pointer hover:bg-gray-100">SQL</span>
+            </div>
+            <div class="flex max-w-md mx-auto">
+                <input type="text" placeholder="Suggest a topic..." class="flex-1 border border-black p-3 outline-none">
+                <button class="bg-gray-900 text-white px-6 py-3 font-bold hover:bg-gray-800">Submit</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white mt-20 px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div class="flex flex-col gap-2 text-sm text-gray-300">
+                <a href="#" class="hover:underline">Udemy Business</a>
+                <a href="#" class="hover:underline">Teach on Udemy</a>
+                <a href="#" class="hover:underline">Get the app</a>
+            </div>
+            <div class="flex flex-col gap-2 text-sm text-gray-300">
+                <a href="#" class="hover:underline">Careers</a>
+                <a href="#" class="hover:underline">Blog</a>
+                <a href="#" class="hover:underline">Help and Support</a>
+            </div>
+            <div class="text-right flex items-center justify-end">
+                <button class="border border-white px-4 py-2 flex items-center gap-2 hover:bg-gray-800">
+                    <i class="fas fa-globe"></i> English
+                </button>
+            </div>
+        </div>
+        <div class="flex justify-between items-center border-t border-gray-700 pt-8">
+            <div class="text-2xl font-bold">Udemy</div>
+            <div class="text-xs text-gray-400">© 2026 Udemy, Inc.</div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Data ---
+        const courseData = [
+            { id: 1, cat: "Development", title: "Python for Data Science Bootcamp", author: "Jose Portilla", rating: 4.8, reviews: "230,000", price: "499", old: "3,499", img: "https://i.udemycdn.com/course/750x422/567828_67d0.jpg" },
+            { id: 2, cat: "Design", title: "Photoshop 2024 Masterclass", author: "Daniel Scott", rating: 4.7, reviews: "85,000", price: "599", old: "3,999", img: "https://img-c.udemycdn.com/course/480x270/5663964_b81c_3.jpg?w=3840&q=75" },
+            { id: 3, cat: "Development", title: "React - The Complete Guide", author: "Maximilian Schwarz", rating: 4.9, reviews: "150,000", price: "499", old: "3,499", img: "https://miro.medium.com/1*_FmFl_pGT1KAXIisw6KQYQ.jpeg" },
+            { id: 4, cat: "Business", title: "Financial Analysis Masterclass", author: "365 Careers", rating: 4.6, reviews: "92,000", price: "699", old: "4,299", img: "https://www.camonk.com/s/store/courses/646c9ba6e4b086ef5ca9d512/cover.jpg?v=3" },
+            { id: 5, cat: "Marketing", title: "Digital Marketing Strategy", author: "Rob Percival", rating: 4.5, reviews: "40,000", price: "499", old: "2,999", img: "https://www.mygreatlearning.com/blog/wp-content/uploads/2025/08/new-marketing-course.webp" },
+            { id: 6, cat: "IT", title: "AWS Certified Solutions Architect", author: "Stephane Maarek", rating: 4.9, reviews: "300,000", price: "499", old: "3,499", img: "https://i.udemycdn.com/course/750x422/2196488_8fc7_10.jpg" }
+        ];
+
+        let cartCount = 0;
+        const grid = document.getElementById('courseGrid');
+        const countDisplay = document.getElementById('cartCount');
+
+        // --- Core Functions ---
+        function render(list) {
+            grid.innerHTML = list.map(c => `
+                <div class="group cursor-pointer">
+                    <img src="${c.img}" class="w-full h-36 object-cover border border-gray-200" alt="${c.title}">
+                    <h3 class="font-bold text-sm mt-2 leading-tight">${c.title}</h3>
+                    <p class="text-xs text-gray-600">${c.author}</p>
+                    <div class="flex items-center gap-1 text-orange-800 font-bold text-xs">
+                        ${c.rating} <i class="fas fa-star text-[10px]"></i>
+                        <span class="text-gray-500 font-normal">(${c.reviews})</span>
+                    </div>
+                    <div class="font-bold mt-1">₹${c.price} <span class="text-gray-400 line-through font-normal text-xs ml-1">₹${c.old}</span></div>
+                    <button onclick="addToCart(event)" class="mt-2 w-full bg-purple-600 text-white py-2 text-xs font-bold rounded hidden group-hover:block active:scale-95 transition-transform">
+                        Add to Cart
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(e) {
+            e.stopPropagation();
+            cartCount++;
+            countDisplay.innerText = cartCount;
+            // Animation effect
+            countDisplay.classList.add('scale-125');
+            setTimeout(() => countDisplay.classList.remove('scale-125'), 200);
+        }
+
+        // --- Events ---
+        document.getElementById('mainSearch').addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            const filtered = courseData.filter(c => c.title.toLowerCase().includes(val));
+            render(filtered);
+        });
+
+        document.querySelectorAll('#categoryMenu span').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('#categoryMenu span').forEach(s => s.className = 'cursor-pointer hover:text-purple-700');
+                e.target.className = 'cursor-pointer font-bold text-purple-700 border-b-2 border-purple-700';
+                
+                const cat = e.target.getAttribute('data-cat');
+                const filtered = cat === 'all' ? courseData : courseData.filter(c => c.cat === cat);
+                document.getElementById('displayTitle').innerText = cat === 'all' ? "All Courses" : `${cat} Courses`;
+                render(filtered);
+            });
+        });
+
+        // Init
+        render(courseData);
+    </script>
+</body>
+</html>
